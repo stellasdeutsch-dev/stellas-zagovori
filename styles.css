@@ -1,0 +1,133 @@
+/* ============================================================
+   Stellas — site-1-zagovori «Заговори без страха»
+   Warm, human language-school mood. Cormorant + Inter.
+   ============================================================ */
+
+:root{
+  --bg:#FBF6EF;
+  --surface:#F4EBDD;
+  --surface-2:#EADBC6;
+  --ink:#2E2A26;
+  --ink-soft:#544D45;
+  --muted:#8A7F72;
+  --primary:#B05A38;            /* contrast-safe terracotta: white text = 4.8:1 */
+  --primary-ink:#FFFFFF;
+  --primary-dark:#974A30;
+  --accent:#E8B04B;
+  --line:#E6DAC8;
+  --ring:rgba(197,107,74,.4);
+
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-body:"Inter",system-ui,sans-serif;
+
+  --radius:20px;
+  --radius-sm:14px;
+  --radius-lg:30px;
+  --shadow:0 1px 2px rgba(70,45,25,.05), 0 18px 40px -20px rgba(70,45,25,.25);
+  --shadow-lg:0 36px 80px -34px rgba(70,45,25,.45);
+  --maxw:1140px;
+}
+
+/* ---- Elegant serif headings, larger and softer ---- */
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.5rem,1.9rem + 3.2vw,4.6rem);line-height:1.04}
+h2{font-size:clamp(2rem,1.5rem + 2.2vw,3.3rem);line-height:1.08}
+.section-head h2{font-weight:600}
+.hero h1{font-weight:600}
+
+/* Warm body texture */
+body{
+  background:
+    radial-gradient(1200px 600px at 88% -8%, color-mix(in srgb,var(--accent) 16%,transparent), transparent 60%),
+    radial-gradient(900px 500px at -5% 110%, color-mix(in srgb,var(--primary) 12%,transparent), transparent 55%),
+    var(--bg);
+}
+
+/* ---- Eyebrow as warm tag ---- */
+.eyebrow{color:var(--primary-dark)}
+.eyebrow--pill{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--primary-dark)}
+
+/* ---- Hero composition ---- */
+.hero{padding-top:clamp(2rem,1.5rem + 4vw,4rem)}
+.hero .lead{max-width:46ch;color:var(--ink-soft)}
+.hero-media-wrap{position:relative}
+.hero-media-wrap .badge-float{
+  position:absolute;z-index:3;background:var(--bg);border:1px solid var(--line);
+  border-radius:999px;padding:.55em 1.05em;box-shadow:var(--shadow);
+  font-family:var(--font-body);font-weight:600;font-size:.85rem;color:var(--ink);
+  display:inline-flex;align-items:center;gap:.45em;
+}
+.hero-media-wrap .badge-float .dot{width:.6em;height:.6em;border-radius:50%;background:var(--primary)}
+.hero-media-wrap .badge-tl{top:-14px;left:-6px}
+.hero-media-wrap .badge-br{bottom:-16px;right:-4px;background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero-media-wrap .badge-br .dot{background:var(--accent)}
+
+/* browser frame tint for warmth */
+.browser{border-color:var(--line)}
+.browser-bar{background:var(--surface)}
+
+/* ---- Section rhythm: alternate warm bands ---- */
+.section--surface{background:color-mix(in srgb,var(--surface) 70%,var(--bg))}
+
+/* ---- Pain cards: softer, accented ---- */
+.pain{background:var(--bg);border-left-color:var(--accent)}
+.pain b{font-size:1.2rem;font-weight:600}
+
+/* ---- Empathy / measurable thought block ---- */
+.note-card{
+  background:var(--ink);color:#fff;border-radius:var(--radius-lg);
+  padding:clamp(1.8rem,4vw,3rem);box-shadow:var(--shadow-lg);
+}
+.note-card .big{font-family:var(--font-display);font-weight:600;font-size:clamp(1.6rem,1.2rem + 2vw,2.6rem);line-height:1.15;margin-bottom:1rem}
+.note-card p{color:color-mix(in srgb,#fff 82%,transparent);font-size:var(--step-1)}
+.note-card .accent{color:var(--accent)}
+
+/* ---- Persona chips (AI character choice) ---- */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.5em;background:var(--bg);
+  border:1px solid var(--line);border-radius:999px;padding:.55em 1.05em;
+  font-weight:600;font-size:.95rem;font-family:var(--font-body);box-shadow:var(--shadow)
+}
+.chip .em{font-size:1.1em}
+
+/* ---- Situation simulation cards ---- */
+.sim-grid{display:grid;gap:1rem}
+@media(min-width:640px){.sim-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.sim-grid{grid-template-columns:repeat(4,1fr)}}
+.sim{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);height:100%;
+}
+.sim .em{font-size:1.9rem;display:block;margin-bottom:.6rem}
+.sim b{display:block;font-family:var(--font-display);font-weight:600;font-size:1.25rem;margin-bottom:.3rem}
+.sim span{color:var(--muted);font-size:.93rem}
+
+/* ---- Gender legend (der/die/das) ---- */
+.genders{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.gender{display:inline-flex;align-items:center;gap:.45em;font-weight:700;font-family:var(--font-body);
+  border-radius:999px;padding:.4em 1em;font-size:.92rem}
+.g-der{background:color-mix(in srgb,#3b82f6 18%,var(--bg));color:#1e40af}
+.g-die{background:color-mix(in srgb,#e2467a 18%,var(--bg));color:#a1124a}
+.g-das{background:color-mix(in srgb,#16a34a 18%,var(--bg));color:#166534}
+
+/* ---- Feature grid (what's inside) ---- */
+.card{background:var(--bg)}
+.card .ic{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--primary-dark)}
+
+/* ---- Pricing tweaks ---- */
+.price .amount{font-weight:700}
+.price-foot{text-align:center;color:var(--muted);font-size:.95rem;margin-top:1.6rem;max-width:60ch;margin-inline:auto}
+
+/* ---- Quote avatar warmth ---- */
+.quote{background:var(--bg)}
+.quote .av{background:var(--primary)}
+
+/* ---- CTA band gradient ---- */
+.cta-band{background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+
+/* ---- Footer ---- */
+.site-footer{background:var(--surface)}
+
+/* nav cta uses primary on warm bg */
+.nav-cta.btn--primary{box-shadow:0 8px 20px -10px var(--primary-dark)}
